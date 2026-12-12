@@ -1,0 +1,9 @@
+node_modules
+dist
+.DS_Store
+.netlify
+
+# Secrets — never commit API keys
+.env
+.env.*
+!.env.example
