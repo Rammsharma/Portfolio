@@ -5,7 +5,7 @@
 import { SYSTEM_PROMPT } from "../../server/portfolioContext.js";
 
 const GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
-const MODEL = process.env.GROQ_MODEL || "llama-3.3-70b-versatile";
+const MODEL = process.env.GROQ_MODEL || "openai/gpt-oss-120b";
 
 const MAX_MESSAGES = 10; // only the most recent turns are sent
 const MAX_CHARS = 1000; // per message
