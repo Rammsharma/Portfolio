@@ -10,6 +10,7 @@ const PROJECTS = [
       "Multi-document RAG system with hybrid search and reranking. Ingests 500+ PDFs, achieves 91% retrieval precision, deployed on AWS serverless infrastructure.",
     stack: ["Python", "LangChain", "LangGraph", "Pinecone", "OpenAI API", "AWS Lambda", "React.js", "Docker"],
     github: "https://github.com/Rammsharma/enterprise-rag-assistant",
+    live: "https://enterprise-rag-assistant-nine.vercel.app",
     highlights: ["91% retrieval precision", "500+ PDFs ingested", "Hybrid search + reranking"],
     accentColor: "#3b82f6",
     featured: true,
@@ -175,20 +176,22 @@ export default function Projects() {
                   <FiGithub size={15} />
                   GitHub
                 </a>
-                <a
-                  href={project.github}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex items-center gap-2 text-sm font-medium transition-all px-4 py-2 rounded-lg"
-                  style={{
-                    background: `${project.accentColor}15`,
-                    border: `1px solid ${project.accentColor}30`,
-                    color: project.accentColor,
-                  }}
-                >
-                  <FiExternalLink size={15} />
-                  Live Demo
-                </a>
+                {project.live && (
+                  <a
+                    href={project.live}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex items-center gap-2 text-sm font-medium transition-all px-4 py-2 rounded-lg"
+                    style={{
+                      background: `${project.accentColor}15`,
+                      border: `1px solid ${project.accentColor}30`,
+                      color: project.accentColor,
+                    }}
+                  >
+                    <FiExternalLink size={15} />
+                    Live Demo
+                  </a>
+                )}
               </div>
             </div>
           ))}

@@ -36,6 +36,7 @@ Stack: Python, LangChain, OpenAI API, Pinecone, AWS Lambda, React.js, JWT
 1. Enterprise RAG Assistant — multi-document RAG system with hybrid search and reranking. Ingests 500+ PDFs, 91% retrieval precision, deployed on AWS serverless.
    Stack: Python, LangChain, LangGraph, Pinecone, OpenAI API, AWS Lambda, React.js, Docker.
    GitHub: https://github.com/Rammsharma/enterprise-rag-assistant
+   Live demo: https://enterprise-rag-assistant-nine.vercel.app
 2. Quote Comparison AI Platform — AI document analysis using LLM function calling to extract and compare structured data from PDFs. Cut manual work from 4 hours to 8 minutes.
    Stack: Python, LangChain, OpenAI API, PostgreSQL, Redis, AWS Lambda, React.js.
    GitHub: https://github.com/Rammsharma/quote-comparison-ai
