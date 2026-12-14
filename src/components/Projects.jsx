@@ -44,6 +44,7 @@ const PROJECTS = [
       "Production AI agent using function calling to automate 68% of Tier-1 support tickets. Cut resolution time from 18 minutes to 3.5 minutes.",
     stack: ["Python", "LangChain", "OpenAI API", "DynamoDB", "AWS Lambda", "API Gateway"],
     github: "https://github.com/Rammsharma/ai-support-agent",
+    live: "https://ai-support-agent-ashy.vercel.app",
     highlights: ["68% ticket automation", "18 min → 3.5 min", "Function calling"],
     accentColor: "#10b981",
     featured: false,
