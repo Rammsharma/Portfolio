@@ -18,20 +18,42 @@ const SUGGESTIONS = [
 const FALLBACK_ERROR =
   "Sorry, I couldn't respond just now. You can reach Ram directly at ramkumarsha93835@gmail.com.";
 
+// The model sometimes still answers in Markdown; strip its symbols so replies read as plain text.
+function cleanText(text) {
+  return text
+    .replace(/^#{1,6}\s+/gm, "") // headings
+    .replace(/^(\s*)[*-]\s+/gm, "$1• ") // "* item" / "- item" -> "• item"
+    .replace(/\*/g, "") // bold / italic asterisks
+    .replace(/`/g, ""); // inline code
+}
+
 export default function ChatWidget() {
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState([GREETING]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
-  const bottomRef = useRef(null);
+  const listRef = useRef(null);
   const inputRef = useRef(null);
 
+  // Scroll only the message list (scrollIntoView would also scroll the page on mobile).
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: "smooth" });
+    const list = listRef.current;
+    if (list) list.scrollTo({ top: list.scrollHeight, behavior: "smooth" });
   }, [messages, open]);
 
+  // Autofocus only with a mouse/trackpad: on phones it pops the keyboard over the panel.
   useEffect(() => {
-    if (open) inputRef.current?.focus();
+    if (open && window.matchMedia("(pointer: fine)").matches) inputRef.current?.focus();
+  }, [open]);
+
+  // On phones the panel is full-screen: stop the page behind it from scrolling.
+  useEffect(() => {
+    if (!open || window.matchMedia("(min-width: 640px)").matches) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previous;
+    };
   }, [open]);
 
   const updateLastAssistant = (updater) =>
@@ -92,7 +114,7 @@ export default function ChatWidget() {
       {/* Chat panel */}
       {open && (
         <div
-          className="fixed z-50 bottom-24 right-4 left-4 sm:left-auto sm:right-6 sm:w-[380px] h-[min(560px,calc(100vh-8rem))] flex flex-col rounded-2xl overflow-hidden"
+          className="fixed z-[60] inset-0 h-[100dvh] sm:inset-auto sm:bottom-24 sm:right-6 sm:w-[380px] sm:h-[min(560px,calc(100dvh-8rem))] flex flex-col sm:rounded-2xl overflow-hidden"
           style={{
             background: "linear-gradient(145deg, #0d1526, #0a1020)",
             border: "1px solid rgba(59,130,246,0.25)",
@@ -103,7 +125,7 @@ export default function ChatWidget() {
         >
           {/* Header */}
           <div
-            className="flex items-center justify-between px-4 py-3"
+            className="flex items-center justify-between px-4 pb-3 pt-[max(0.75rem,env(safe-area-inset-top))] sm:pt-3"
             style={{
               background: "linear-gradient(135deg, rgba(59,130,246,0.18), rgba(6,182,212,0.1))",
               borderBottom: "1px solid rgba(59,130,246,0.2)",
@@ -126,7 +148,7 @@ export default function ChatWidget() {
             </div>
             <button
               onClick={() => setOpen(false)}
-              className="text-gray-400 hover:text-white transition-colors p-1"
+              className="text-gray-400 hover:text-white transition-colors p-2 -mr-1"
               aria-label="Close chat"
             >
               <FiX size={20} />
@@ -134,7 +156,10 @@ export default function ChatWidget() {
           </div>
 
           {/* Messages */}
-          <div className="flex-1 overflow-y-auto px-4 py-4 space-y-3">
+          <div
+            ref={listRef}
+            className="flex-1 overflow-y-auto overscroll-contain px-4 py-4 space-y-3"
+          >
             {messages.map((m, i) => (
               <div
                 key={i}
@@ -157,7 +182,7 @@ export default function ChatWidget() {
                         }
                   }
                 >
-                  {m.content || (
+                  {(m.role === "assistant" ? cleanText(m.content) : m.content) || (
                     <span className="flex gap-1 py-1" aria-label="Assistant is typing">
                       {[0, 150, 300].map((d) => (
                         <span
@@ -190,13 +215,12 @@ export default function ChatWidget() {
                 ))}
               </div>
             )}
-            <div ref={bottomRef} />
           </div>
 
           {/* Input */}
           <form
             onSubmit={handleSubmit}
-            className="flex items-center gap-2 p-3"
+            className="flex items-center gap-2 px-3 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:pb-3"
             style={{ borderTop: "1px solid rgba(255,255,255,0.07)" }}
           >
             <input
@@ -206,7 +230,7 @@ export default function ChatWidget() {
               placeholder="Ask about projects, skills, experience…"
               maxLength={1000}
               disabled={loading}
-              className="flex-1 bg-transparent text-sm text-white placeholder-gray-500 px-3 py-2.5 rounded-xl outline-none focus:ring-1 focus:ring-blue-500/50"
+              className="flex-1 min-w-0 bg-transparent text-base sm:text-sm text-white placeholder-gray-500 px-3 py-2.5 rounded-xl outline-none focus:ring-1 focus:ring-blue-500/50"
               style={{
                 background: "rgba(255,255,255,0.04)",
                 border: "1px solid rgba(255,255,255,0.08)",
@@ -228,7 +252,7 @@ export default function ChatWidget() {
       {/* Floating button */}
       <button
         onClick={() => setOpen((o) => !o)}
-        className="fixed z-50 bottom-6 right-4 sm:right-6 w-14 h-14 rounded-full flex items-center justify-center text-white transition-transform hover:scale-105"
+        className={`${open ? "hidden sm:flex" : "flex"} fixed z-50 bottom-6 right-4 sm:right-6 w-14 h-14 rounded-full items-center justify-center text-white transition-transform hover:scale-105`}
         style={{
           background: "linear-gradient(135deg, #3b82f6, #06b6d4)",
           boxShadow: "0 8px 25px rgba(59,130,246,0.45)",
