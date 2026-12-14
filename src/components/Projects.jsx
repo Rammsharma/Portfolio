@@ -17,28 +17,6 @@ const PROJECTS = [
   },
   {
     id: 2,
-    title: "Quote Comparison AI Platform",
-    description:
-      "AI-powered document analysis platform using LLM function calling to extract and compare structured data from PDFs. Reduced manual work from 4 hours to 8 minutes.",
-    stack: ["Python", "LangChain", "OpenAI API", "PostgreSQL", "Redis", "AWS Lambda", "React.js"],
-    github: "https://github.com/Rammsharma/quote-comparison-ai",
-    highlights: ["4 hrs → 8 min processing", "Function calling", "Structured extraction"],
-    accentColor: "#06b6d4",
-    featured: true,
-  },
-  {
-    id: 3,
-    title: "Multi-Document Chat Platform",
-    description:
-      "Scalable chat platform with LangGraph orchestration, Qdrant vector DB, JWT auth, and CloudWatch monitoring. Supports 50+ concurrent users.",
-    stack: ["Python", "LangGraph", "Qdrant", "OpenAI API", "PostgreSQL", "Redis", "Docker", "JWT"],
-    github: "https://github.com/Rammsharma/multi-doc-chat",
-    highlights: ["50+ concurrent users", "LangGraph orchestration", "JWT auth"],
-    accentColor: "#8b5cf6",
-    featured: false,
-  },
-  {
-    id: 4,
     title: "AI Customer Support Agent",
     description:
       "Production AI agent using function calling to automate 68% of Tier-1 support tickets. Cut resolution time from 18 minutes to 3.5 minutes.",
@@ -47,7 +25,7 @@ const PROJECTS = [
     live: "https://ai-support-agent-ashy.vercel.app",
     highlights: ["68% ticket automation", "18 min → 3.5 min", "Function calling"],
     accentColor: "#10b981",
-    featured: false,
+    featured: true,
   },
 ];
 

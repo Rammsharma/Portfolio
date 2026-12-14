@@ -37,15 +37,10 @@ Stack: Python, LangChain, OpenAI API, Pinecone, AWS Lambda, React.js, JWT
    Stack: Python, LangChain, LangGraph, Pinecone, OpenAI API, AWS Lambda, React.js, Docker.
    GitHub: https://github.com/Rammsharma/enterprise-rag-assistant
    Live demo: https://enterprise-rag-assistant-nine.vercel.app
-2. Quote Comparison AI Platform — AI document analysis using LLM function calling to extract and compare structured data from PDFs. Cut manual work from 4 hours to 8 minutes.
-   Stack: Python, LangChain, OpenAI API, PostgreSQL, Redis, AWS Lambda, React.js.
-   GitHub: https://github.com/Rammsharma/quote-comparison-ai
-3. Multi-Document Chat Platform — scalable chat platform with LangGraph orchestration, Qdrant vector DB, JWT auth and CloudWatch monitoring. Supports 50+ concurrent users.
-   Stack: Python, LangGraph, Qdrant, OpenAI API, PostgreSQL, Redis, Docker, JWT.
-   GitHub: https://github.com/Rammsharma/multi-doc-chat
-4. AI Customer Support Agent — production AI agent using function calling that automates 68% of Tier-1 support tickets and cut resolution time from 18 minutes to 3.5 minutes.
+2. AI Customer Support Agent — production AI agent using function calling that automates 68% of Tier-1 support tickets and cut resolution time from 18 minutes to 3.5 minutes.
    Stack: Python, LangChain, OpenAI API, DynamoDB, AWS Lambda, API Gateway.
    GitHub: https://github.com/Rammsharma/ai-support-agent
+   Live demo: https://ai-support-agent-ashy.vercel.app
 
 === SKILLS ===
 AI & GenAI: LLMs, RAG, prompt engineering, embeddings, semantic search, hybrid search, reranking, LLM evaluation, function calling, AI system design
