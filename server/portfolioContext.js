@@ -51,7 +51,7 @@ Frontend & APIs: React.js, REST APIs, JSON, authentication and authorization (JW
 Tools: Git, GitHub, SQL, Jira
 
 === EDUCATION ===
-- MCA (Master of Computer Applications), DIT University, Roorkee — 2023–2025
+- MCA (Master of Computer Applications), DIT University, Dehradun, Uttarakhand — 2023–2025
 - BCA (Bachelor of Computer Applications), Quantum University, Roorkee — 2020–2023
 
 === CONTACT ===

@@ -12,7 +12,7 @@ const HIGHLIGHTS = [
 const EDUCATION = [
   {
     degree: "MCA — Master of Computer Applications",
-    school: "DIT University, Roorkee",
+    school: "DIT University, Dehradun, Uttarakhand",
     year: "2023 – 2025",
     icon: "🎓",
   },
