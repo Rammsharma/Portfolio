@@ -33,6 +33,9 @@ Full-stack AI application development:
 Stack: Python, LangChain, OpenAI API, Pinecone, AWS Lambda, React.js, JWT
 
 === PROJECTS ===
+0. AI Restaurant Booking Agent ("Olive & Ember", a demo restaurant) — full restaurant website with an AI host that answers menu and policy questions and books, changes or cancels tables using Gemini function calling. Customer accounts with Supabase Auth and row-level security, booking tokens paid by UPI or card (Razorpay, test mode), promo codes managed from the admin, multi-currency prices (USD/INR and more), and an owner dashboard with sales charts and a live floor view of booked tables.
+   Stack: Next.js, TypeScript, Gemini API, Supabase (PostgreSQL, Auth), Razorpay, Tailwind CSS, Vercel.
+   Live demo: https://ai-restaurant-agent-orcin.vercel.app (source code is private for now)
 1. Enterprise RAG Assistant — multi-document RAG system with hybrid search and reranking. Ingests 500+ PDFs, 91% retrieval precision, deployed on AWS serverless.
    Stack: Python, LangChain, LangGraph, Pinecone, OpenAI API, AWS Lambda, React.js, Docker.
    GitHub: https://github.com/Rammsharma/enterprise-rag-assistant

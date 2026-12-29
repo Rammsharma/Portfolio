@@ -1,8 +1,20 @@
 import React, { useEffect, useRef } from "react";
 import { FiGithub, FiExternalLink, FiStar } from "react-icons/fi";
-import { FaBrain } from "react-icons/fa";
+import { FaBrain, FaUtensils } from "react-icons/fa";
 
 const PROJECTS = [
+  {
+    id: 3,
+    title: "AI Restaurant Booking Agent",
+    description:
+      "Full restaurant website with an AI host that answers menu questions and books, changes or cancels tables through Gemini function calling. Includes customer accounts, UPI and card booking tokens, promo codes and an owner dashboard with sales charts and a live floor view.",
+    stack: ["Next.js", "TypeScript", "Gemini API", "Supabase", "PostgreSQL", "Razorpay", "Tailwind CSS", "Vercel"],
+    live: "https://ai-restaurant-agent-orcin.vercel.app",
+    highlights: ["AI books tables via function calling", "Supabase Auth + row-level security", "UPI / card payments (Razorpay)"],
+    accentColor: "#f59e0b",
+    icon: FaUtensils,
+    featured: true,
+  },
   {
     id: 1,
     title: "Enterprise RAG Assistant",
@@ -100,7 +112,7 @@ export default function Projects() {
                   className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
                   style={{ background: `${project.accentColor}18`, color: project.accentColor }}
                 >
-                  <FaBrain size={18} />
+                  {project.icon ? <project.icon size={18} /> : <FaBrain size={18} />}
                 </div>
                 <div>
                   <h3 className="font-bold text-white text-base leading-tight pr-16">
@@ -142,6 +154,7 @@ export default function Projects() {
 
               {/* Actions */}
               <div className="flex gap-3 mt-auto">
+                {project.github && (
                 <a
                   href={project.github}
                   target="_blank"
@@ -155,6 +168,7 @@ export default function Projects() {
                   <FiGithub size={15} />
                   GitHub
                 </a>
+                )}
                 {project.live && (
                   <a
                     href={project.live}
