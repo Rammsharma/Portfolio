@@ -9,6 +9,7 @@ const PROJECTS = [
     description:
       "Full restaurant website with an AI host that answers menu questions and books, changes or cancels tables through Gemini function calling. Includes customer accounts, UPI and card booking tokens, promo codes and an owner dashboard with sales charts and a live floor view.",
     stack: ["Next.js", "TypeScript", "Gemini API", "Supabase", "PostgreSQL", "Razorpay", "Tailwind CSS", "Vercel"],
+    github: "https://github.com/Rammsharma/ai-restaurant-agent",
     live: "https://ai-restaurant-agent-orcin.vercel.app",
     highlights: ["AI books tables via function calling", "Supabase Auth + row-level security", "UPI / card payments (Razorpay)"],
     accentColor: "#f59e0b",
